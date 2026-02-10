@@ -1,0 +1,209 @@
+/* Professional Color Scheme */
+:root {
+    --primary-blue: #0d6efd;
+    --primary-dark: #1a2332;
+    --secondary-dark: #2d3748;
+    --accent-green: #10b981;
+    --accent-orange: #f59e0b;
+    --accent-red: #ef4444;
+    --text-light: #e2e8f0;
+    --border-color: #374151;
+}
+
+body {
+    height: 100vh;
+    overflow: hidden;
+    background: var(--primary-dark);
+}
+
+/* Professional Top Navigation */
+.top-nav {
+    background: linear-gradient(135deg, #1e293b 0%, #0f172a 100%);
+    border-bottom: 2px solid var(--border-color);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.3);
+}
+
+.session-info {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.count-badge {
+    background: linear-gradient(135deg, var(--primary-blue), #0b5ed7);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+}
+
+/* Main Content */
+.main-content {
+    height: calc(100vh - 64px);
+}
+
+.video-section {
+    background: #000;
+} 
+
+/* Video Container */
+#videoContainer {
+    position: relative;
+    width: 800px;
+    height: 600px;
+    background: #242424;
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+#cameraFeed {
+    width: 100%;
+    height: 100%;
+    object-fit: fill;
+    user-select: none;
+}
+
+#roiBox {
+    position: absolute;
+    border: 2px dashed #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+    display: none;
+    animation: dashMove 1s linear infinite;
+}
+
+@keyframes dashMove {
+    to {
+        stroke-dashoffset: -20;
+    }
+}
+
+/* Professional Control Panel */
+.control-panel {
+    background: linear-gradient(180deg, #7694c7 0%, var(--primary-dark) 100%);
+    border-left: 1px solid var(--border-color);
+}
+
+/* Professional Buttons */
+.btn-control {
+    padding: 0.65rem 1.25rem;
+    font-size: 0.95rem;
+    font-weight: 500;
+    border: none;
+    border-radius: 6px;
+    transition: all 0.3s ease;
+    text-align: left;
+    position: relative;
+    overflow: hidden;
+}
+
+.btn-control:before {
+    content: '';
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    width: 0;
+    height: 0;
+    border-radius: 50%;
+    background: rgba(255, 255, 255, 0.2);
+    transform: translate(-50%, -50%);
+    transition: width 0.6s, height 0.6s;
+}
+
+.btn-control:hover:before {
+    width: 300px;
+    height: 300px;
+}
+
+.btn-control i {
+    font-size: 1.1rem;
+}
+
+/* Camera Button */
+.btn-camera {
+    background: linear-gradient(135deg, var(--primary-blue), #0b5ed7);
+    color: white;
+    box-shadow: 0 2px 8px rgba(13, 110, 253, 0.3);
+}
+
+.btn-camera:hover {
+    background: linear-gradient(135deg, #0b5ed7, #0a58ca);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(13, 110, 253, 0.4);
+}
+
+/* Count Button */
+.btn-count {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+    color: white;
+    box-shadow: 0 2px 8px rgba(99, 102, 241, 0.3);
+}
+
+.btn-count:hover {
+    background: linear-gradient(135deg, #4f46e5, #4338ca);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.4);
+}
+
+/* Reset Button */
+.btn-reset {
+    background: linear-gradient(135deg, var(--accent-orange), #ea580c);
+    color: white;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.3);
+}
+
+.btn-reset:hover {
+    background: linear-gradient(135deg, #ea580c, #dc2626);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(245, 158, 11, 0.4);
+}
+
+/* Finish Button */
+.btn-finish {
+    background: linear-gradient(135deg, var(--accent-green), #059669);
+    color: white;
+    padding: 0.75rem 1.5rem;
+    font-size: 1rem;
+    font-weight: 600;
+    box-shadow: 0 2px 8px rgba(16, 185, 129, 0.3);
+}
+
+.btn-finish:hover {
+    background: linear-gradient(135deg, #059669, #047857);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(16, 185, 129, 0.4);
+}
+
+/* New Session Button */
+.btn-new-session-small {
+    background: linear-gradient(135deg, #8b5cf6, #7c3aed);
+    color: white;
+    padding: 0.4rem 0.8rem;
+    font-size: 0.8rem;
+    font-weight: 500;
+    box-shadow: 0 2px 6px rgba(139, 92, 246, 0.3);
+}
+
+.btn-new-session-small:hover {
+    background: linear-gradient(135deg, #7c3aed, #6d28d9);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(139, 92, 246, 0.4);
+}
+
+.btn-new-session-small i {
+    font-size: 0.85rem;
+}
+
+.btn-control:active {
+    transform: translateY(0);
+}
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    #videoContainer {
+        width: 100%;
+        max-width: 600px;
+        height: auto;
+        aspect-ratio: 7/5;
+    }
+}
